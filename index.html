@@ -130,7 +130,7 @@ a.titre{text-decoration:none}button.titre:hover,a.titre:hover{text-decoration:un
 #choix{display:none;width:100%;height:52px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:17px;font-weight:600}
 @media(max-width:820px){.deux{grid-template-columns:minmax(0,1fr);gap:20px}#plan{display:none!important}#choix{display:block}.deux:not(.seul) .module>h2{display:none}}
 @media(max-width:600px){.w{padding:0 16px}#haut .w{flex-wrap:wrap;gap:6px 10px;padding-block:8px 12px}#marque{flex:1 0 auto}#onglets{order:2}#onglets button{padding:0 14px}#q{order:3;flex:1 1 calc(100% - 100px)}#theme{order:4}html{scroll-padding-top:140px}
-.lecons>li{grid-template-columns:28px minmax(0,1fr);padding:14px}.cote{grid-column:-2/-1;grid-auto-flow:column;justify-content:start;justify-items:start;gap:14px}.b{min-height:48px}main.w{padding-block:20px 48px}.suite .b{flex:1;justify-content:center}.points{padding:16px}}
+.lecons>li{grid-template-columns:28px minmax(0,1fr);padding:14px}.sansnum>li{grid-template-columns:minmax(0,1fr)}.cote{grid-column:-2/-1;grid-auto-flow:column;justify-content:start;justify-items:start;gap:14px}.b{min-height:48px}main.w{padding-block:20px 48px}.suite .b{flex:1;justify-content:center}.suite span{display:none}.points{padding:16px}}
 :root[data-mode=web]{-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top) + 16px)}
 [data-mode=web] #haut{position:relative;padding-top:env(safe-area-inset-top)}
 [data-mode=web] .w{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -138,6 +138,7 @@ a.titre{text-decoration:none}button.titre:hover,a.titre:hover{text-decoration:un
 [data-mode=web] #plan,[data-mode=web] #texte{top:calc(env(safe-area-inset-top) + 16px)}
 [data-mode=web] #plan.long{max-height:calc(100dvh - 40px)}
 [data-mode=web] .docs button{min-height:44px}
+[data-mode=web] #ecran p{align-content:start}
 [data-mode=web] button.titre{padding:9px 0;margin:-9px 0}
 [data-mode=web] .t{padding:11px 4px;margin:-9px -4px}
 [data-mode=web] #phrases button,[data-mode=web] .res li button{padding-block:11px}

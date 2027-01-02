@@ -327,8 +327,8 @@ async function ouvreDoc(b) {
 
 const deQui = () => cours.get("etudes") ? " " + esc(cours.get("etudes").nom) : "";
 const passages = (l, pas, mots, q) => { if (!pas.length) return ""; const suite = n => nb(n, "autre passage", "autres passages"), va = p => "#/l/" + l.id + "?t=" + p[0] + "&q=" + encodeURIComponent(q), doc = l.docs?.[0];
-  return "<ul>" + pas.slice(0, 4).map(p => "<li>" + (l.v ? '<button type="button" data-va="' + va(p) + '"><b>' + heure(p[0]) + "</b><span>" + surligne(p[1], mots) + "</span></button>" : ouvreur([doc[0], doc[1], doc[2], p[0]], "<b>p. " + p[0] + "</b><span>" + surligne(p[1], mots) + "</span>", "passage")) + "</li>").join("") + "</ul>"
-    + (pas.length > 4 ? l.v ? '<button type="button" class="b nu" data-va="' + va(pas[4]) + '">' + suite(pas.length - 4) + " dans cette vidéo</button>" : '<p class="gris">' + suite(pas.length - 4) + " dans ce document, pages " + [...new Set(pas.slice(4).map(p => p[0]))].slice(0, 12).join(", ") + (new Set(pas.slice(4).map(p => p[0])).size > 12 ? "…" : "") + "</p>" : ""); };
+  return "<ul>" + pas.slice(0, 4).map(p => "<li>" + (l.v ? '<button type="button" data-va="' + va(p) + '"><b>' + heure(p[0]) + "</b><span>" + surligne(p[1], mots) + "</span></button>" : ouvreur([doc[0], doc[1], doc[2], p[0]], "<b>" + (p[0] ? "p. " + p[0] : "Texte") + "</b><span>" + surligne(p[1], mots) + "</span>", "passage")) + "</li>").join("") + "</ul>"
+    + (pas.length > 4 ? l.v ? '<button type="button" class="b nu" data-va="' + va(pas[4]) + '">' + suite(pas.length - 4) + " dans cette vidéo</button>" : '<p class="gris">' + suite(pas.length - 4) + " dans ce document" + (pas[0][0] ? ", pages " : "") + [...new Set(pas.slice(4).map(p => p[0]).filter(Boolean))].slice(0, 12).join(", ") + (new Set(pas.slice(4).map(p => p[0])).size > 12 ? "…" : "") + "</p>" : ""); };
 const casVa = l => "#/f/" + l.c.id + "/" + l.mi + "?ici=" + l.id;
 function resultats(q, nl = 40, ne = 12) {
   const mots = motsDe(q); document.title = "Chercher : " + q;

@@ -65,6 +65,7 @@ section.g>h2{font-size:20px;margin-bottom:12px}
 .jauge{display:block;height:4px;border-radius:9999px;background:var(--teinte);margin-top:10px;overflow:hidden}.jauge i{display:block;height:100%;background:var(--orange)}
 
 .tete{margin:8px 0 28px}.tete h1{font-size:clamp(28px,4vw,38px)}.tete p{margin:8px 0 0;max-width:70ch}
+.site{margin:-4px 0 16px;color:var(--muted);line-height:1.9}.site a{color:inherit;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
 .pied-page{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;max-width:80ch}
 .deux.seul,.lecteur.seul{grid-template-columns:minmax(0,1fr)!important}.lecteur.seul{max-width:960px}
 .deux{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start}
@@ -120,8 +121,8 @@ a.titre{text-decoration:none}button.titre:hover,a.titre:hover{text-decoration:un
 .res{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
 .res>small{display:block;color:var(--muted);font-size:14px;margin-bottom:2px}
 .res ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
-.res li button{display:grid;grid-template-columns:52px 1fr;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;margin-left:-8px;cursor:pointer}
-.res li button:hover{background:var(--teinte)}
+.res li :is(button,.passage){display:grid;color:inherit;text-decoration:none;grid-template-columns:52px 1fr;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;margin-left:-8px;cursor:pointer}
+.res li :is(button,.passage):hover{background:var(--teinte)}
 .res li b{font-variant-numeric:tabular-nums;font-size:14px;line-height:24px}
 #combien{margin:0 0 18px}
 .vide{padding:48px 0;text-align:center;color:var(--muted)}
@@ -164,6 +165,7 @@ let D = {"format":1,"groupes":[],"cours":[]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plat = s => { let t = "", i = 0; const pos = []; for (const c of String(s ?? "")) { for (const d of c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase()) { t += d; pos.push(i); } i += c.length; } return {t, pos}; };
+const uni = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/’/g, "'").toLowerCase();
 const COLLES = /^(acromio|sterno|coraco|gleno|scapulo|costo|sous|sub|supra|infra|antero|postero|capsulo|femoro|tibio|talo|calcaneo)(?=[a-z]{4})/, connues = new Map();
 const formes = m => { let f = connues.get(m); if (!f) { f = [...((D.memes || []).find(g => g.includes(m)) || [m])]; if (COLLES.test(m)) f.push(m.replace(COLLES, "$1-")); connues.set(m, f); } return f; };
 const ou = (t, f) => { let i = t.indexOf(f); while (i >= 0) { if ((i === 0 || !/[a-z0-9]/.test(t[i - 1])) && (f.length > 3 || !/[a-z0-9]/.test(t[i + f.length] || " "))) return i; i = t.indexOf(f, i + 1); } return -1; };
@@ -176,16 +178,16 @@ const duree = s => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m
 const nb = (n, un, des) => n.toLocaleString("fr-FR") + " " + (n > 1 ? des : un);
 const lit = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, garde = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-const CLE = D.maquette ? "formations:maquette" : "formations:v2";
-const etat = lit(CLE, D.exemple || {});
+const CLE = "formations:v2";
+const etat = lit(CLE, null) ?? lit("formations:maquette", {});
 const note = (id, v) => { etat[id] = {...etat[id], ...v, q: Date.now()}; garde(CLE, etat); };
 
 let cours, lecons, etudes;
 function installe(d) {
   D = d; cours = new Map(); lecons = new Map(); connues.clear();
-  for (const c of D.cours) { cours.set(c.id, c); c.l = []; (c.modules || []).forEach((m, i) => m.lecons.forEach(l => { l.c = c; l.mi = i; l.p ??= []; l.titre_ = plat([l.t, l.r, l.s, m.nom, m.partie, c.nom].join(" | ")).t; if (l.cas) l.cas_ = l.cas.flatMap(c => [...c[1], ...c[2]]).map(x => [x, plat(x).t]); l.p.forEach(p => { p[2] ??= plat(p[1]).t; }); c.l.push(l); lecons.set(l.id, l); })); }
+  for (const c of D.cours) { cours.set(c.id, c); c.l = []; (c.modules || []).forEach((m, i) => m.lecons.forEach(l => { l.c = c; l.mi = i; l.p ??= []; l.titre_ = uni([l.t, l.r, l.s, m.nom, m.partie, c.nom].join(" | ")); if (l.cas) l.cas_ = l.cas.flatMap(c => [...c[1], ...c[2]]).map(x => [x, uni(x)]); l.p.forEach(p => { p[2] ??= uni(p[1]); }); c.l.push(l); lecons.set(l.id, l); })); }
   const ph = cours.get("etudes")?.l || [];
-  etudes = ph.length ? ph.map(l => ({t: l.t, m: l.c.modules[l.mi].nom + (l.docs[0][3] ? ", page " + l.docs[0][3] : ""), k: plat(l.t).t, doc: l.docs[0]})) : (D.etudes || []).map(e => ({t: e[0], m: e[1], k: plat(e[0]).t}));
+  etudes = ph.length ? ph.map(l => ({t: l.t, m: l.c.modules[l.mi].nom + (l.docs[0][3] ? ", page " + l.docs[0][3] : ""), k: uni(l.t), doc: l.docs[0]})) : (D.etudes || []).map(e => ({t: e[0], m: e[1], k: uni(e[0])}));
   const vieux = CODE && !lit("formations:repris", 0) && lit("formations:suivi", null);
   if (vieux) { for (const l of lecons.values()) { const a = vieux[l.v]; if (a && !etat[l.id]) etat[l.id] = a.fini ? {vu: true, t: 0, q: 0} : {t: Math.floor(a.t), q: 0}; } garde(CLE, etat); garde("formations:repris", 1); }
   $("onglets").hidden = !D.cours.some(c => c.perso);
@@ -216,10 +218,11 @@ function bienvenue(t) {
 }
 function carte(c) {
   const v = videosDe(c), vus = vusDe(c);
-  return '<button type="button" class="carte" data-va="#/f/' + c.id + '"><b>' + esc(c.nom) + "</b><small>" + esc(c.sous) + '</small><span class="pied"><span>' + (c.compte ? esc(c.compte) : v ? nb(v, "vidéo", "vidéos") + (c.duree ? " · " + duree(c.duree) : "") : nb(c.n, "document", "documents")) + "</span>" + (c.neufs ? '<span class="p revoir">' + nb(c.neufs, "nouveau", "nouveaux") + "</span>" : c.modules ? vus ? "<span>" + nb(vus, "vue", "vues") + "</span>" : CODE && !c.brut ? '<span class="gris">avec résumés</span>' : "" : '<span class="gris">À venir</span>') + "</span>" + (vus ? '<span class="jauge"><i style="width:' + Math.max(3, vus / v * 100) + '%"></i></span>' : "") + "</button>";
+  return '<button type="button" class="carte" data-va="#/f/' + c.id + '"><b>' + esc(c.nom) + "</b><small>" + esc(c.sous) + '</small><span class="pied"><span>' + (c.compte ? esc(c.compte) : v ? nb(v, "vidéo", "vidéos") + (c.duree ? " · " + duree(c.duree) : "") : nb(c.n, "document", "documents")) + "</span>" + (c.neufs ? '<span class="p revoir">' + nb(c.neufs, "nouveau", "nouveaux") + "</span>" : c.modules ? vus ? "<span>" + nb(vus, "vue", "vues") + "</span>" : !c.brut ? '<span class="gris">avec résumés</span>' : "" : '<span class="gris">À venir</span>') + "</span>" + (vus ? '<span class="jauge"><i style="width:' + Math.max(3, vus / v * 100) + '%"></i></span>' : "") + "</button>";
 }
+const renvoi = p => p[3] ? (d => d ? ouvreur(CODE ? ["", d[1], d[2], p[2]] : ["", d[1] + "#page=" + p[2]], "Voir page " + p[2], "t") : "")(lecons.get(p[1])?.docs?.[0]) : '<button type="button" class="t" data-va="#/l/' + p[1] + "?t=" + p[2] + '" aria-label="Voir le passage à ' + heure(p[2]) + '">Voir à ' + heure(p[2]) + "</button>";
 const seulDoc = l => !l.v && !l.cas && l.docs?.length === 1 && (!l.docs[0][0] || l.docs[0][0] === l.t);
-const ouvreur = (d, html, k = "") => CODE ? '<button type="button" class="' + k + '" data-doc="' + d[1] + '" data-genre="' + esc(d[2]) + '"' + (d[3] ? ' data-page="' + d[3] + '"' : "") + ">" + html + "</button>" : '<a class="' + k + '" href="' + esc(D.base + d[1]) + '" target="_blank" rel="noopener">' + html + "</a>";
+const ouvreur = (d, html, k = "") => CODE ? '<button type="button" class="' + k + '" data-doc="' + d[1] + '" data-genre="' + esc(d[2]) + '"' + (d[3] ? ' data-page="' + d[3] + '"' : "") + ">" + html + "</button>" : '<a class="' + k + '" href="' + esc(D.base + d[1] + (d[3] ? "#page=" + d[3] : "")) + '" target="_blank" rel="noopener">' + html + "</a>";
 const titreDe = (l, html) => l.v ? '<button type="button" class="titre" data-va="#/l/' + l.id + '">' + html + "</button>" : seulDoc(l) ? ouvreur(l.docs[0], html, "titre") : '<span class="titre" style="cursor:auto">' + html + "</span>";
 const docs = l => l.docs?.length && !seulDoc(l) ? '<div class="docs">' + l.docs.map(d => ouvreur(d, esc(d[0]))).join("") + "</div>" : "";
 function ligne(l, dedans) {
@@ -230,17 +233,18 @@ const casT = x => '<div class="cas-t">' + x.map(y => "<p" + (/\?$/.test(y) ? ' c
 const cas = l => l.cas ? '<details class="cas"><summary>Lire le cas clinique</summary><div>' + l.cas.map(c => (c[0] ? "<h3>" + esc(c[0]) + "</h3>" : "") + casT(c[1]) + (c[2].length ? "<details><summary>Voir la correction</summary>" + casT(c[2]) + "</details>" : "")).join("") + "</div></details>" : "";
 const rubriques = ls => ls.reduce((r, l) => { const s = l.s || ""; if (r.at(-1)?.[0] !== s) r.push([s, []]); r.at(-1)[1].push(l); return r; }, []);
 const choix = (c, k) => { let r = "", partie; c.modules.forEach((x, i) => { if (x.partie !== partie) { r += (partie ? "</optgroup>" : "") + (x.partie ? '<optgroup label="' + esc(x.partie) + '">' : ""); partie = x.partie; } r += '<option value="' + i + '"' + (i === k ? " selected" : "") + ">" + esc(x.nom) + "</option>"; }); return r + (partie ? "</optgroup>" : ""); };
+const surSite = s => { const l = (typeof s === "string" ? [["", s]] : s || []).filter(x => /^https:\/\//.test(x[1])), a = (x, t) => '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + "</a>"; return !l.length ? "" : '<p class="site">' + (l.length === 1 ? a(l[0], "Voir sur le site") : "Voir sur le site\u00a0: " + l.map(x => a(x, x[0])).join(", ")) + "</p>"; };
 function formation(id, k, ici) {
   const c = cours.get(id); if (!c) return accueil();
   onglet(c.perso);
   document.title = c.nom;
   const n = videosDe(c), vus = vusDe(c);
   const tete = '<button type="button" class="b nu" data-va="#/">Toutes les formations</button><div class="tete"><h1>' + esc(c.nom) + '</h1><p class="gris">' + esc(c.sous) + (c.compte ? (c.sous ? " · " : "") + esc(c.compte) + (vus ? " · " + nb(vus, "vue", "vues") : "") : n ? " · " + nb(n, "vidéo", "vidéos") + (c.duree ? ", " + duree(c.duree) : "") + (vus ? " · " + nb(vus, "vue", "vues") : "") : "") + "</p>" + (c.brut && c.id !== "etudes" && !c.perso ? '<p class="gris">Titres d’origine pour l’instant\u00a0: les titres propres et les résumés viendront plus tard.</p>' : "") + "</div>";
-  if (!c.modules?.length) { m.innerHTML = tete + '<p class="vide">Cette formation n’est pas encore mise au propre. En attendant, ses fichiers s’ouvrent depuis « Index de mes formations ».</p>'; return; }
+  if (!c.modules?.length) { m.innerHTML = tete + '<p class="vide">Aucun fichier dans cette formation.</p>'; return; }
   k = Math.min(Math.max(0, k ?? c.depart ?? 0), c.modules.length - 1); const mo = c.modules[k];
   const seul = c.modules.length === 1;
-  m.innerHTML = tete + '<div class="deux' + (seul ? " seul" : "") + '"><nav id="plan" aria-label="Modules"' + (c.modules.length > 9 ? ' class="long"' : "") + (seul ? " hidden" : "") + ">" + c.modules.map((x, i) => { const v = x.lecons.filter(l => l.v), f = v.filter(l => etat[l.id]?.vu).length; return (x.partie && x.partie !== c.modules[i - 1]?.partie ? "<h3>" + esc(x.partie) + "</h3>" : "") + '<button type="button" data-va="#/f/' + id + "/" + i + '"' + (i === k ? ' aria-current="true"' : "") + ">" + esc(x.nom) + "<small>" + (x.compte ? esc(x.compte) : v.length ? nb(v.length, "vidéo", "vidéos") : "Documents") + (v.length && v.every(l => l.d) ? " · " + duree(v.reduce((s, l) => s + l.d, 0)) : "") + (f ? " · " + nb(f, "vue", "vues") : "") + "</small></button>"; }).join("") + "</nav>" + (seul ? "" : '<select id="choix" aria-label="Choisir un module">' + choix(c, k) + "</select>") + '<div class="module">' + (seul ? "" : "<h2>" + esc(mo.nom) + "</h2>")
-    + (mo.points ? '<div class="points"><h3>À retenir</h3><ol>' + mo.points.map(p => "<li>" + esc(p[0]) + ' <button type="button" class="t" data-va="#/l/' + p[1] + "?t=" + p[2] + '" aria-label="Voir le passage à ' + heure(p[2]) + '">Voir à ' + heure(p[2]) + "</button></li>").join("") + '</ol><p class="gris">Résumé de ce qu’enseigne la formation, écrit à partir des vidéos. Pas vérifié dans PubMed.</p>' + docs(mo) + "</div>" : docs(mo))
+  m.innerHTML = tete + '<div class="deux' + (seul ? " seul" : "") + '"><nav id="plan" aria-label="Modules"' + (c.modules.length > 9 ? ' class="long"' : "") + (seul ? " hidden" : "") + ">" + c.modules.map((x, i) => { const v = x.lecons.filter(l => l.v), f = v.filter(l => etat[l.id]?.vu).length; return (x.partie && x.partie !== c.modules[i - 1]?.partie ? "<h3>" + esc(x.partie) + "</h3>" : "") + '<button type="button" data-va="#/f/' + id + "/" + i + '"' + (i === k ? ' aria-current="true"' : "") + ">" + esc(x.nom) + "<small>" + (x.compte ? esc(x.compte) : v.length ? nb(v.length, "vidéo", "vidéos") : "Documents") + (v.length && v.every(l => l.d) ? " · " + duree(v.reduce((s, l) => s + l.d, 0)) : "") + (f ? " · " + nb(f, "vue", "vues") : "") + "</small></button>"; }).join("") + "</nav>" + (seul ? "" : '<select id="choix" aria-label="Choisir un module">' + choix(c, k) + "</select>") + '<div class="module">' + (seul ? "" : "<h2>" + esc(mo.nom) + "</h2>") + surSite(mo.site || c.site)
+    + (mo.points ? '<div class="points"><h3>À retenir</h3><ol>' + mo.points.map(p => "<li>" + esc(p[0]) + " " + renvoi(p) + "</li>").join("") + '</ol><p class="gris">Résumé de ce qu’enseigne la formation. Pas vérifié dans PubMed.</p>' + docs(mo) + "</div>" : docs(mo))
     + rubriques(mo.lecons).map(([s, ls]) => (s ? '<h3 class="sec">' + esc(s) + "</h3>" : "") + '<ul class="lecons' + (c.brut ? " sansnum" : "") + '">' + ls.map(l => ligne(l, true)).join("") + "</ul>").join("") + "</div></div>";
   if ($("choix")) $("choix").onchange = e => { location.hash = "#/f/" + id + "/" + e.target.value; };
   const plan = $("plan"), la = plan.querySelector("[aria-current]"); plan.scrollTop = la.offsetTop - plan.clientHeight / 3;
@@ -282,7 +286,7 @@ function lecteur(id, t0, mots = []) {
 }
 
 const dit = t => { $("panne")?.remove(); if (t && $("ecran")) $("ecran").insertAdjacentHTML("beforeend", '<p id="panne">' + esc(t) + "</p>"); };
-const alerte = t => { $("avis").firstChild.textContent = t || D.maquette || ""; $("avis").hidden = !(t || D.maquette); };
+const alerte = t => { $("avis").firstChild.textContent = t || ""; $("avis").hidden = !t; };
 async function api(quoi, p, brut) {
   let r; for (let n = 0; !r; n++) try { r = await fetch("https://eapi.pcloud.com/" + quoi + "?" + new URLSearchParams({code: CODE, ...p})); r = await (brut ? r.text() : r.json()); } catch { if (n) throw new Error("Pas de connexion à pCloud. Vérifie Internet, puis réessaie."); await new Promise(f => setTimeout(f, 800)); }
   if (!brut && r.result) throw new Error([7001, 7002, 7004, 7005].includes(r.result) ? "Le lien de partage pCloud ne marche plus. Il faut en refaire un." : "pCloud refuse d’ouvrir ce fichier (" + r.result + "). Réessaie plus tard.");
@@ -322,6 +326,9 @@ async function ouvreDoc(b) {
 }
 
 const deQui = () => cours.get("etudes") ? " " + esc(cours.get("etudes").nom) : "";
+const passages = (l, pas, mots, q) => { if (!pas.length) return ""; const suite = n => nb(n, "autre passage", "autres passages"), va = p => "#/l/" + l.id + "?t=" + p[0] + "&q=" + encodeURIComponent(q), doc = l.docs?.[0];
+  return "<ul>" + pas.slice(0, 4).map(p => "<li>" + (l.v ? '<button type="button" data-va="' + va(p) + '"><b>' + heure(p[0]) + "</b><span>" + surligne(p[1], mots) + "</span></button>" : ouvreur([doc[0], doc[1], doc[2], p[0]], "<b>p. " + p[0] + "</b><span>" + surligne(p[1], mots) + "</span>", "passage")) + "</li>").join("") + "</ul>"
+    + (pas.length > 4 ? l.v ? '<button type="button" class="b nu" data-va="' + va(pas[4]) + '">' + suite(pas.length - 4) + " dans cette vidéo</button>" : '<p class="gris">' + suite(pas.length - 4) + " dans ce document, pages " + [...new Set(pas.slice(4).map(p => p[0]))].slice(0, 12).join(", ") + (new Set(pas.slice(4).map(p => p[0])).size > 12 ? "…" : "") + "</p>" : ""); };
 const casVa = l => "#/f/" + l.c.id + "/" + l.mi + "?ici=" + l.id;
 function resultats(q, nl = 40, ne = 12) {
   const mots = motsDe(q); document.title = "Chercher : " + q;
@@ -331,12 +338,12 @@ function resultats(q, nl = 40, ne = 12) {
     const dansTitre = a_(l.titre_, mots), ps = l.p, pas = [];
     ps.forEach((p, i) => { if (a_(p[2], mots)) pas.push([p[0], p[1]]); else if (mots.length > 1 && ps[i + 1] && !a_(ps[i + 1][2], mots) && a_(p[2] + " " + ps[i + 1][2], mots)) pas.push([p[0], p[1] + " " + ps[i + 1][1]]); });
     const ds = l.cas_ && a_(l.cas_.map(x => x[1]).join(" | "), mots) ? l.cas_.filter(x => mots.some(k => a_(x[1], [k]))).slice(0, 3).map(x => x[0]) : [];
-    if (dansTitre || pas.length || ds.length) r.push({l, pas, ds, n: (dansTitre ? 100 : 0) + pas.length + ds.length});
+    if (dansTitre || pas.length || ds.length) r.push({l, pas, ds, n: (dansTitre ? 100 : 0) + (l.v ? pas.length : Math.min(pas.length, 4)) + ds.length});
   }
   r.sort((a, b) => b.n - a.n);
   const et = perso || !mots.length ? [] : etudes.filter(e => a_(e.k, mots)), ailleurs = !r.length && !et.length && mots.length && [...lecons.values()].some(l => !ici_(l.c) && a_(l.titre_, mots)), total = r.reduce((s, x) => s + x.pas.length, 0);
   m.innerHTML = !mots.length ? '<p class="vide">Tape un mot, par exemple genou.</p>' : (r.length || et.length ? '<p id="combien" class="gris" aria-live="polite">' + [r.length ? nb(r.length, "leçon", "leçons") + (total ? ", " + nb(total, "passage", "passages") : "") : "", et.length ? nb(et.length, "étude", "études") + deQui() : ""].filter(Boolean).join(" · ") + "</p>" : '<p class="vide">Rien trouvé pour « ' + esc(q) + " »" + (ailleurs ? " ici. Regarde dans l’onglet " + (perso ? "Pro" : "Perso") + "." : ". Essaie un mot plus court.") + "</p>")
-    + r.slice(0, nl).map(({l, pas, ds}) => '<div class="res"><small>' + esc(l.c.nom) + " · " + esc(l.c.modules[l.mi].nom) + "</small>" + (!l.v && l.cas ? '<button type="button" class="titre" data-va="' + casVa(l) + '">' + surligne(l.t, mots) + "</button>" : titreDe(l, surligne(l.t, mots)) + (l.v ? "" : docs(l))) + (pas.length ? "<ul>" + pas.slice(0, 4).map(p => '<li><button type="button" data-va="#/l/' + l.id + "?t=" + p[0] + "&q=" + encodeURIComponent(q) + '"><b>' + heure(p[0]) + "</b><span>" + surligne(p[1], mots) + "</span></button></li>").join("") + "</ul>" + (pas.length > 4 ? '<button type="button" class="b nu" data-va="#/l/' + l.id + "?t=" + pas[4][0] + "&q=" + encodeURIComponent(q) + '">' + nb(pas.length - 4, "autre passage", "autres passages") + " dans cette vidéo</button>" : "") : "") + (ds.length ? '<ul><li><button type="button" data-va="' + casVa(l) + '"><b>Cas</b><span>' + ds.map(x => surligne(x, mots)).join(" · ") + "</span></button></li></ul>" : "") + "</div>").join("") + (r.length > nl ? '<button type="button" class="b" data-plus="l">Afficher la suite</button>' : "")
+    + r.slice(0, nl).map(({l, pas, ds}) => '<div class="res"><small>' + esc(l.c.nom) + " · " + esc(l.c.modules[l.mi].nom) + "</small>" + (!l.v && l.cas ? '<button type="button" class="titre" data-va="' + casVa(l) + '">' + surligne(l.t, mots) + "</button>" : titreDe(l, surligne(l.t, mots)) + (l.v ? "" : docs(l))) + passages(l, pas, mots, q) + (ds.length ? '<ul><li><button type="button" data-va="' + casVa(l) + '"><b>Cas</b><span>' + ds.map(x => surligne(x, mots)).join(" · ") + "</span></button></li></ul>" : "") + "</div>").join("") + (r.length > nl ? '<button type="button" class="b" data-plus="l">Afficher la suite</button>' : "")
     + (et.length ? '<h2 style="font-size:20px;margin:28px 0 12px">Études' + deQui() + '</h2><ul class="lecons sansnum">' + et.slice(0, ne).map(e => "<li><div>" + (e.doc ? ouvreur(e.doc, surligne(e.t, mots), "titre") : '<span class="titre" style="cursor:auto">' + surligne(e.t, mots) + "</span>") + "<p>" + esc(e.m) + "</p></div></li>").join("") + "</ul>" + (et.length > ne ? '<p><button type="button" class="b" data-plus="e">Afficher la suite</button></p>' : "") : "");
   m.querySelectorAll("[data-plus]").forEach(b => { b.onclick = () => { const y = scrollY; b.dataset.plus === "l" ? resultats(q, nl + 60, ne) : resultats(q, nl, ne + 60); scrollTo(0, y); }; });
 }
@@ -398,15 +405,33 @@ function suis(arbre) {
     const a = c.id === "etudes" && /^(\d{4})(\d{2})$/.exec(f.nom), t = a ? "Numéro de " + new Date(a[1], a[2] - 1).toLocaleDateString("fr-FR", {month: "long", year: "numeric"}) : propre(f.nom);
     x.lecons.push({id: "f" + f.id, num: "", t, ...(f.chemin.length ? {r: f.chemin.join(" › ")} : {}), ...(f.g === "Vidéo" ? {v: f.id, o: f.o} : {docs: [["", f.id, f.g]]})}); c.neufs = (c.neufs || 0) + 1; c.n++;
   }
-  if (partis || neufs.length) { installe(D); for (const c of D.cours) for (const x of c.modules) if (x.points) x.points = x.points.filter(p => lecons.get(p[1])?.v); }
+  if (partis || neufs.length) { installe(D); for (const c of D.cours) for (const x of c.modules) if (x.points) x.points = x.points.filter(p => lecons.get(p[1])?.[p[3] ? "docs" : "v"]); }
   return partis || neufs.length;
 }
 const rafraichis = () => { if (location.hash.startsWith("#/l/")) return; const y = scrollY; route(); scrollTo(0, y); };
+async function complete(d, lots) {
+  let bon = 0;
+  for (const s of lots || []) try {
+    const z = JSON.parse(await new Response(new Blob([Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+    if (z.fait !== d.fait) continue;
+    for (const c of d.cours) for (const m of c.modules || []) for (const l of m.lecons) if (z.p[l.id]) l.p = z.p[l.id];
+    bon++;
+  } catch {}
+  return bon === (d.textes || []).length;
+}
 async function aJour() {
   alerte("");
   try {
     const arbre = (await api("showpublink", {})).metadata, f = arbre.contents.find(x => x.name.endsWith(FICHIER)); let change = false;
-    if (f && Date.parse(f.modified) > (D.fait || 0) + 60000) try { const t = await api("getpubtextfile", {fileid: f.fileid}, true), d = JSON.parse(t); if (d.format === D.format && d.fait > (D.fait || 0)) { installe(d); change = true; if (WEB) await pose("donnees", t); } } catch {}
+    if (f && Date.parse(f.modified) > (D.fait || 0) + 60000 && !(WEB && D.fait && lit("formations:lu", "") === f.modified)) try {
+      const t = await api("getpubtextfile", {fileid: f.fileid}, true), d = JSON.parse(t);
+      if (d.format === D.format && d.fait > (D.fait || 0)) {
+        const lots = await Promise.all((d.textes || []).map(n => { const x = arbre.contents.find(y => y.name.normalize("NFC") === n); return x ? api("getpubtextfile", {fileid: x.fileid}, true) : ""; }));
+        const tout = await complete(d, lots);
+        if (tout || !D.fait || typeof DecompressionStream === "undefined") { installe(d); change = true; if (WEB) { await pose("textes", lots); await pose("donnees", t); } }
+        if (tout) garde("formations:lu", f.modified);
+      } else garde("formations:lu", f.modified);
+    } catch {}
     if (WEB) { if (!D.fait) throw new Error("Le fichier des titres et résumés ne s’ouvre pas dans pCloud."); await pose("arbre", arbre); garde("formations:releve", Date.now()); }
     if (suis(arbre) || change) rafraichis();
   } catch (x) { echec = true; alerte(x.message); if (WEB && !D.fait) accueil(); }
@@ -428,8 +453,8 @@ async function demarre() {
   CODE = lien || avant; installe(D); onglet(perso); alerte("");
   if (!CODE) return route();
   navigator.storage?.persist?.().catch(() => {});
-  const [t, arbre] = await Promise.all([prend("donnees"), prend("arbre")]);
-  if (t) try { installe(JSON.parse(t)); if (arbre) suis(arbre); } catch {}
+  const [t, arbre, lots] = await Promise.all([prend("donnees"), prend("arbre"), prend("textes")]);
+  if (t) try { const d = JSON.parse(t); await complete(d, lots); installe(d); if (arbre) suis(arbre); } catch {}
   route();
   if (!D.fait || Date.now() - lit("formations:releve", 0) > 12 * 3600e3) aJour();
   navigator.serviceWorker?.register("sw.js").catch(() => {});

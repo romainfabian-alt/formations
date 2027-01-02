@@ -24,7 +24,7 @@
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter",system-ui,-apple-system,sans-serif}
 h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.015em;line-height:1.15;margin:0;text-wrap:balance}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 a{color:inherit}
 .w{max-width:1200px;margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -35,9 +35,9 @@ mark{background:light-dark(#ffd9b3,#8a4a17);color:inherit;border-radius:3px;padd
 #marque{text-align:left;background:none;border:0;padding:8px 0;cursor:pointer;font:800 22px/1 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.015em;color:var(--snow);white-space:nowrap}
 #q{flex:1 1 auto;height:48px;padding:0 16px;border-radius:10px;border:1px solid #3a5566;background:#173242;color:var(--snow);font-size:17px}
 #q::placeholder{color:#a9b5bf;opacity:1}
-#theme{flex:none;height:48px;padding:0 14px;border-radius:10px;border:1px solid #3a5566;background:none;color:var(--snow);cursor:pointer;white-space:nowrap}
-#theme:hover{border-color:var(--snow)}
-#onglets{flex:none;display:flex;gap:6px}#onglets button{height:48px;padding:0 18px;border-radius:10px;border:1px solid #3a5566;background:none;color:var(--snow);font-weight:600;cursor:pointer}#onglets button:hover{border-color:var(--snow)}#onglets button[aria-pressed=true]{background:var(--snow);color:var(--navy);border-color:var(--snow)}
+#theme,#va-suivi{flex:none;height:48px;padding:0 14px;border-radius:10px;border:1px solid #3a5566;background:none;color:var(--snow);cursor:pointer;white-space:nowrap}
+#theme:hover,#va-suivi:hover{border-color:var(--snow)}#va-suivi{font-weight:600}#va-suivi[aria-current]{background:var(--snow);color:var(--navy);border-color:var(--snow)}
+#onglets{flex:none;display:flex;height:48px;padding:3px;border-radius:10px;border:1px solid #3a5566;background:#173242}#onglets button{padding:0 16px;border-radius:7px;border:0;background:none;color:var(--snow);font-weight:600;cursor:pointer}#onglets button:hover{text-decoration:underline;text-underline-offset:3px}#onglets button[aria-pressed=true]{background:var(--snow);color:var(--navy);text-decoration:none}
 #avis{background:var(--ici);font-size:15px}#avis .w{padding-block:10px}
 main.w{padding-block:32px 64px}
 
@@ -51,13 +51,17 @@ main.w{padding-block:32px 64px}
 .p.fait{background:none;color:var(--fait);padding:0}.p.revoir{background:var(--ici)}
 .gris{color:var(--muted)}
 
-.reprise{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:40px}
+.reprise{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:28px}
+.reprise>div:first-child{flex:1 1 320px}.reprise .jauge{max-width:420px;height:6px;margin-top:12px}.reprise .actes{display:flex;flex-wrap:wrap;gap:8px}
+.puces{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 24px;padding:3px 0;overscroll-behavior-x:contain}.puces::-webkit-scrollbar{display:none}
+.puces button{flex:none;min-height:40px;padding:0 14px;border-radius:9999px;border:1px solid var(--line);background:var(--card);font-size:15px;cursor:pointer;white-space:nowrap}.puces button:hover{border-color:var(--ink)}.puces button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.puces small{font-size:13px;opacity:.75}
+@media(min-width:601px){.puces{flex-wrap:wrap}}
 .reprise h2{font-size:22px;margin:2px 0 4px}
 .reprise p{margin:0}
 section.g{margin-bottom:36px}
 section.g>h2{font-size:20px;margin-bottom:12px}
-.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
-.carte{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer;min-height:132px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.carte{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer;min-height:118px}
 .carte:hover{border-color:var(--ink)}
 .carte b{font:800 18px/1.25 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.01em}
 .carte small{font-size:14px;color:var(--muted);margin-top:4px}
@@ -88,6 +92,15 @@ section.g>h2{font-size:20px;margin-bottom:12px}
 .lecons>li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;padding:14px 18px;border-top:1px solid var(--line);align-items:start}
 .lecons>li:first-child{border-top:0}
 .sansnum>li{grid-template-columns:minmax(0,1fr) auto}
+.lecons>li[data-l]{cursor:pointer}.lecons>li[data-l]:hover{background:var(--teinte)}.lecons>li:first-child{border-radius:9px 9px 0 0}.lecons>li:last-child{border-radius:0 0 9px 9px}.lecons>li:only-child{border-radius:9px}
+.lecons>li>.jauge{grid-column:1/-1;margin:8px 0 0}
+.lit{display:inline-flex;align-items:center;gap:7px}.lit::before{content:"";border-left:8px solid var(--orange);border-block:5px solid transparent}
+.num.ok{color:var(--fait)}
+.plus{display:none}
+.voisin{flex:1 1 0;max-width:calc(50% - 6px);display:block;padding:12px 16px;text-align:left;line-height:1.35}.voisin small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-bottom:2px}.voisin.ap{margin-left:auto;text-align:right}
+.retour::before{content:"";flex:none;width:8px;height:8px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg);margin:0 2px 0 3px}
+.b[aria-pressed=true].coche::before{content:"✓"}
+#bas{display:none}
 .num{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);line-height:1.4}
 .titre{background:none;border:0;padding:0;text-align:left;font-weight:600;font-size:17px;line-height:1.35;cursor:pointer}
 a.titre{text-decoration:none}button.titre:hover,a.titre:hover{text-decoration:underline;text-underline-offset:3px}
@@ -104,6 +117,7 @@ a.titre{text-decoration:none}button.titre:hover,a.titre:hover{text-decoration:un
 #ecran{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
 #ecran video{width:100%;height:100%;display:block;object-fit:contain}
 #ecran p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;margin:0;padding:24px;color:#f6f8fa}
+#gestes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}@media(max-width:600px){#gestes .b{flex:1 0 auto;padding-inline:10px;white-space:nowrap;justify-content:center}#gestes .b span{display:none}}
 .outils{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .suite{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 #texte{background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:380px;position:sticky;top:92px}
@@ -125,19 +139,30 @@ a.titre{text-decoration:none}button.titre:hover,a.titre:hover{text-decoration:un
 .res li :is(button,.passage){display:grid;color:inherit;text-decoration:none;grid-template-columns:52px 1fr;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;margin-left:-8px;cursor:pointer}
 .res li :is(button,.passage):hover{background:var(--teinte)}
 .res li b{font-variant-numeric:tabular-nums;font-size:14px;line-height:24px}
-#combien{margin:0 0 18px}
+#combien{margin:0 0 12px}
 .vide{padding:48px 0;text-align:center;color:var(--muted)}
 
 @media(max-width:1000px){.lecteur{grid-template-columns:minmax(0,1fr)}#texte{position:static;height:60vh}}
-#choix{display:none;width:100%;height:52px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:17px;font-weight:600}
+#choix{display:none;width:100%;height:52px;padding:0 40px 0 14px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%)!important;background-size:7px 7px!important;background-position:right 22px center,right 16px center!important;background-repeat:no-repeat!important;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:17px;font-weight:600}
 @media(max-width:820px){.deux{grid-template-columns:minmax(0,1fr);gap:20px}#plan{display:none!important}#choix{display:block}.deux:not(.seul) .module>h2{display:none}}
 @media(max-width:600px){.w{padding:0 16px}#haut .w{flex-wrap:wrap;gap:6px 10px;padding-block:8px 12px}#marque{flex:1 0 auto}#onglets{order:2}#onglets button{padding:0 14px}#q{order:3;flex:1 1 calc(100% - 100px)}#theme{order:4}html{scroll-padding-top:140px}
-.lecons>li{grid-template-columns:28px minmax(0,1fr);padding:14px}.sansnum>li{grid-template-columns:minmax(0,1fr)}.cote{grid-column:-2/-1;grid-auto-flow:column;justify-content:start;justify-items:start;gap:14px}.b{min-height:48px}main.w{padding-block:20px 48px}.suite .b{flex:1;justify-content:center}.suite span{display:none}.points{padding:16px}}
+.lecons>li{grid-template-columns:28px minmax(0,1fr);padding:14px}.sansnum>li{grid-template-columns:minmax(0,1fr)}.cote{grid-column:-2/-1;grid-auto-flow:column;justify-content:start;justify-items:start;gap:14px}.b{min-height:48px}main.w{padding-block:20px 48px}.suite{flex-wrap:wrap}.suite .voisin{flex:1 1 100%;max-width:none;text-align:left}.suite .ap{order:-1}.suite span{display:none}.points{padding:16px}
+section.g{margin-bottom:26px}.reprise{padding:16px;margin-bottom:20px}.reprise h2{font-size:19px}.reprise .actes .b{flex:1;justify-content:center;white-space:nowrap}.reprise .actes{flex:1 1 100%}
+.puces{margin-inline:-20px;padding-inline:20px;margin-bottom:20px}
+.cartes{gap:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.carte{position:relative;min-height:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 42px 13px 16px}.carte:first-child{border-top:0}.carte:focus-visible{outline-offset:-3px}.carte b{font-size:17px}.carte small{margin-top:2px}.carte .pied{margin:0;padding-top:2px;color:var(--muted)}
+.carte::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border:solid var(--muted);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.plie ol>li:nth-child(n+4){display:none}.plus{display:inline-flex;margin-top:12px}
+.res{padding:14px 16px}.res li :is(button,.passage){grid-template-columns:44px 1fr}}
+@media(max-width:820px) and (min-height:501px){[data-mode=web] #va-suivi{display:none}[data-mode=web] #texte{height:calc(100dvh - 56.25vw - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}[data-mode=web] main.w{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+[data-mode=web] #bas{display:flex;position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:0 max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left))}
+#bas button{flex:1;display:grid;justify-items:center;align-content:center;gap:3px;height:58px;background:none;border:0;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}#bas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bas button[aria-current]{color:var(--ink)}#bas button[aria-current] svg{stroke:var(--orange)}}
+@media(max-width:600px){[data-mode=web] #theme{display:none}[data-mode=web] #q{flex-basis:100%}}
 :root[data-mode=web]{-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top) + 16px)}
 [data-mode=web] #haut{position:relative;padding-top:env(safe-area-inset-top)}
 [data-mode=web] .w{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 [data-mode=web] main.w{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 [data-mode=web] #plan,[data-mode=web] #texte{top:calc(env(safe-area-inset-top) + 16px)}
+[data-mode=web] .puces button{min-height:44px}
 [data-mode=web] #plan.long{max-height:calc(100dvh - 40px)}
 [data-mode=web] .docs button{min-height:44px}
 [data-mode=web] #ecran p{align-content:start}
@@ -148,15 +173,15 @@ a.titre{text-decoration:none}button.titre:hover,a.titre:hover{text-decoration:un
 [data-mode=web] main>.b.nu{margin-bottom:10px}
 .pied-page .b{margin:12px 8px 0 0}
 .bienvenue{max-width:560px}.bienvenue h1{font-size:30px;margin-bottom:12px}.bienvenue input{width:100%;height:52px;margin:16px 0 12px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:17px}
-@media(min-width:700px){[data-posee] #haut{padding-top:calc(env(safe-area-inset-top) + 44px)}}  @media(max-width:1000px){[data-mode=web] .lecteur{display:flex;flex-direction:column;align-items:stretch;gap:0}[data-mode=web] .lecteur>div{display:contents}[data-mode=web] #ecran{flex:none;position:sticky;top:env(safe-area-inset-top);z-index:4;margin:0 -20px;border-radius:0}[data-mode=web] #texte{position:static;flex:none;height:calc(100dvh - 56.25vw - 32px - env(safe-area-inset-top));min-height:300px;margin-top:20px}[data-mode=web] .suite{order:9}}
-@media(max-height:500px){[data-mode=web] #ecran{position:relative!important}}
-@media(prefers-reduced-motion:no-preference){.carte,.b{transition:border-color .12s}}
+@media(min-width:700px){[data-posee] #haut{padding-top:calc(env(safe-area-inset-top) + 44px)}}  @media(max-width:1000px){[data-mode=web] .lecteur{display:flex;flex-direction:column;align-items:stretch;gap:0}[data-mode=web] .lecteur>div{display:contents}[data-mode=web] #ecran{flex:none;position:sticky;top:env(safe-area-inset-top);z-index:4;width:100vw;margin:0 calc(50% - 50vw);border-radius:0;aspect-ratio:auto;max-height:none!important;height:min(56.25vw,calc(100dvh - 24px - env(safe-area-inset-bottom)));padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}[data-mode=web] #texte{position:static;flex:none;height:calc(100dvh - 56.25vw - 32px - env(safe-area-inset-top));min-height:300px;margin-top:20px}[data-mode=web] .suite{order:9}}
+@media(max-width:1000px){#ecran{margin-inline:auto;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))}}  @media(max-height:500px) and (orientation:landscape){[data-mode=web] #ecran{position:relative!important}:root[data-mode=web]{scroll-padding-top:0}}  
 </style>
 </head>
 <body>
-<header id="haut"><div class="w"><button type="button" id="marque">Mes formations</button><div id="onglets" role="group" aria-label="Pro ou Perso" hidden><button type="button" data-p="0">Pro</button><button type="button" data-p="1">Perso</button></div><input id="q" type="search" placeholder="Chercher un mot, une étude, un test…" aria-label="Chercher dans toutes les formations" autocomplete="off"><button type="button" id="theme"></button></div></header>
+<header id="haut"><div class="w"><button type="button" id="marque">Mes formations</button><div id="onglets" role="group" aria-label="Pro ou Perso" hidden><button type="button" data-p="0">Pro</button><button type="button" data-p="1">Perso</button></div><input id="q" type="search" placeholder="Chercher un mot, une étude, un test…" aria-label="Chercher dans toutes les formations" autocomplete="off" enterkeyhint="search"><button type="button" id="va-suivi" data-va="#/s">Suivi</button><button type="button" id="theme"></button></div></header>
 <div id="avis" hidden><div class="w"></div></div>
 <main class="w" id="m"></main>
+<nav id="bas" aria-label="Menu"><button type="button" data-bas="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>Formations</button><button type="button" data-bas="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Chercher</button><button type="button" data-bas="s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Suivi</button></nav>
 <script>
 const MODE = "web", WEB = MODE === "web", FICHIER = " - ne pas supprimer.json";
 let CODE = "";
@@ -176,7 +201,7 @@ const motsDe = q => { q = plat(q.trim()).t; if (!q) return []; if ((D.memes || [
 const surligne = (s, mots) => { const {t, pos} = plat(s), z = []; for (const m of mots) for (const f of formes(m)) { const i = ou(t, f); if (i >= 0) z.push([pos[i], pos[i + f.length] ?? s.length]); } z.sort((a, b) => a[0] - b[0]); let r = "", k = 0; for (const [a, b] of z) { if (a < k) continue; r += esc(s.slice(k, a)) + "<mark>" + esc(s.slice(a, b)) + "</mark>"; k = b; } return r + esc(s.slice(k)); };
 const heure = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, "0"); return h ? h + ":" + String(m).padStart(2, "0") + ":" + x : m + ":" + x; };
 const duree = s => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : "") : Math.max(1, m) + " min"; };
-const nb = (n, un, des) => n.toLocaleString("fr-FR") + " " + (n > 1 ? des : un);
+const nb = (n, un, des) => n.toLocaleString("fr-FR") + "\u00a0" + (n > 1 ? des : un);
 const lit = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, garde = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 const CLE = "formations:v2";
@@ -207,19 +232,27 @@ function accueil() {
   const aPoser = WEB && !posee && !lit("formations:pose", 0);
   if (aPoser) history.replaceState(null, "", "#/?lien=" + CODE);
   const miennes = [...lecons.values()].filter(l => ici_(l.c)), dernier = miennes.filter(l => l.v && etat[l.id]?.t && !etat[l.id].vu).sort((a, b) => (etat[b.id].q || 0) - (etat[a.id].q || 0))[0];
-  const revoir = miennes.filter(l => etat[l.id]?.revoir);
-  m.innerHTML = (aPoser ? '<div class="reprise"><div><h2>Garde-la comme une appli</h2><p class="gris">Touche Partager, puis « Sur l’écran d’accueil ». Ouvre-la ensuite par son icône.</p></div><button type="button" class="b" data-fait="pose">Plus tard</button></div>' : "") + (dernier ? '<div class="reprise"><div><p class="gris">Reprendre où tu en étais</p><h2>' + esc(dernier.t) + '</h2><p class="gris">' + esc(dernier.c.nom) + " · arrêtée à " + heure(etat[dernier.id].t) + (dernier.d ? " sur " + heure(dernier.d) : "") + '</p></div><button type="button" class="b fort" data-va="#/l/' + dernier.id + '">Reprendre</button></div>' : "")
-    + (revoir.length ? '<section class="g"><h2>À revoir</h2><ul class="lecons sansnum">' + revoir.map(l => ligne(l)).join("") + "</ul></section>" : "")
-    + D.groupes.filter(ici_).map(g => '<section class="g"><h2>' + esc(g.nom) + '</h2><div class="cartes">' + g.cours.map(id => carte(cours.get(id))).join("") + "</div></section>").join("")
-    + (MODE === "mac" ? "" : '<div class="gris pied-page">Les titres, les résumés et la recherche marchent sans Internet. Les vidéos et les cours s’ouvrent en ligne. Titres et résumés du ' + new Date(D.fait).toLocaleDateString("fr-FR") + "." + (WEB ? '<br><button type="button" class="b" data-fait="maj">Mettre à jour</button><button type="button" class="b" data-fait="retire">Retirer de cet appareil</button>' : "") + "</div>");
+  const revoir = miennes.filter(l => etat[l.id]?.revoir).length, groupes = D.groupes.filter(ici_);
+  m.innerHTML = (aPoser ? '<div class="reprise"><div><h2>Garde-la comme une appli</h2><p class="gris">Touche Partager, puis « Sur l’écran d’accueil ». Ouvre-la ensuite par son icône.</p></div><button type="button" class="b" data-fait="pose">Plus tard</button></div>' : "") + (dernier ? '<div class="reprise"><div><p class="gris">Reprendre où tu en étais</p><h2>' + esc(dernier.t) + '</h2><p class="gris">' + esc(dernier.c.nom) + " · arrêtée à " + heure(etat[dernier.id].t) + (dernier.d ? " sur " + heure(dernier.d) : "") + "</p>" + avance(dernier) + '</div><div class="actes"><button type="button" class="b fort" data-va="#/l/' + dernier.id + '">Reprendre</button>' + (revoir ? '<button type="button" class="b" data-va="#/s">À revoir (' + revoir + ")</button>" : "") + "</div></div>" : revoir ? '<div class="reprise"><div><h2>' + nb(revoir, "vidéo à revoir", "vidéos à revoir") + '</h2></div><button type="button" class="b" data-va="#/s">Voir la liste</button></div>' : "")
+    + (groupes.length > 3 ? '<nav class="puces" aria-label="Aller à un thème">' + groupes.map((g, i) => '<button type="button" data-saut="g' + i + '">' + esc(g.nom) + "</button>").join("") + "</nav>" : "")
+    + groupes.map((g, i) => '<section class="g" id="g' + i + '"><h2>' + esc(g.nom) + '</h2><div class="cartes">' + g.cours.map(id => carte(cours.get(id))).join("") + "</div></section>").join("")
+    + (MODE === "mac" ? "" : '<div class="gris pied-page">Les titres, les résumés et la recherche marchent sans Internet. Les vidéos et les cours s’ouvrent en ligne. Titres et résumés du ' + new Date(D.fait).toLocaleDateString("fr-FR") + "." + (WEB ? '<br><button type="button" class="b" data-fait="theme">Affichage : ' + THEMES[th].toLowerCase() + '</button><button type="button" class="b" data-fait="maj">Mettre à jour</button><button type="button" class="b" data-fait="retire">Retirer de cet appareil</button>' : "") + "</div>");
 }
 function bienvenue(t) {
   m.innerHTML = '<form class="bienvenue"><h1>Mes formations</h1><p>Colle ici le lien de partage pCloud de tes formations. Il reste sur cet appareil et ne sert qu’à ouvrir ton pCloud.</p><input id="lien" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" aria-label="Lien de partage pCloud"><button class="b fort">Ouvrir</button><p id="lien-non" role="alert">' + esc(t) + "</p></form>";
   m.querySelector("form").onsubmit = e => { e.preventDefault(); const x = $("lien").value.trim(), c = (/code=([\w-]+)/.exec(x) || /^([\w-]{12,})$/.exec(x))?.[1]; if (c) { garde("formations:lien", c); CODE = c; echec = false; accueil(); aJour(); } else $("lien-non").textContent = "Ce lien ne ressemble pas à un lien de partage pCloud."; };
 }
+const avance = l => { const e = etat[l.id]; return e?.t && !e.vu && l.d ? '<span class="jauge"><i style="width:' + Math.min(100, Math.max(2, e.t / l.d * 100)) + '%"></i></span>' : ""; };
+function suivi() {
+  document.title = "Suivi";
+  const l = [...lecons.values()].filter(l => l.v && ici_(l.c) && etat[l.id]).sort((a, b) => (etat[b.id].q || 0) - (etat[a.id].q || 0));
+  const bloc = (t, x, n) => x.length ? '<section class="g"><h2>' + t + '</h2><ul class="lecons sansnum">' + x.slice(0, n).map(y => ligne(y)).join("") + "</ul></section>" : "";
+  const r = bloc("En cours", l.filter(x => etat[x.id].t && !etat[x.id].vu), 12) + bloc("À revoir", l.filter(x => etat[x.id].revoir), 200) + bloc("Vues récemment", l.filter(x => etat[x.id].vu && !etat[x.id].revoir), 20);
+  m.innerHTML = '<div class="tete"><h1>Suivi</h1><p class="gris">Tes vidéos commencées, à revoir et vues, sur cet appareil.</p></div>' + (r || '<p class="vide">Rien pour l’instant. Une vidéo commencée, ou marquée « À revoir », apparaîtra ici.</p>');
+}
 function carte(c) {
   const v = videosDe(c), vus = vusDe(c);
-  return '<button type="button" class="carte" data-va="#/f/' + c.id + '"><b>' + esc(c.nom) + "</b><small>" + esc(c.sous) + '</small><span class="pied"><span>' + (c.compte ? esc(c.compte) : v ? nb(v, "vidéo", "vidéos") + (c.duree ? " · " + duree(c.duree) : "") : nb(c.n, "document", "documents")) + "</span>" + (c.neufs ? '<span class="p revoir">' + nb(c.neufs, "nouveau", "nouveaux") + "</span>" : c.modules ? vus ? "<span>" + nb(vus, "vue", "vues") + "</span>" : !c.brut ? '<span class="gris">avec résumés</span>' : "" : '<span class="gris">À venir</span>') + "</span>" + (vus ? '<span class="jauge"><i style="width:' + Math.max(3, vus / v * 100) + '%"></i></span>' : "") + "</button>";
+  return '<button type="button" class="carte" data-va="#/f/' + c.id + '"><b>' + esc(c.nom) + "</b><small>" + esc(c.sous) + '</small><span class="pied"><span>' + (c.compte ? esc(c.compte) : v ? nb(v, "vidéo", "vidéos") + (c.duree ? " · " + duree(c.duree) : "") : nb(c.n, "document", "documents")) + "</span>" + (c.neufs ? '<span class="p revoir">' + nb(c.neufs, "nouveau", "nouveaux") + "</span>" : c.modules ? vus ? "<span>" + nb(vus, "vue", "vues") + "</span>" : "" : '<span class="gris">À venir</span>') + "</span>" + (vus ? '<span class="jauge"><i style="width:' + Math.max(3, vus / v * 100) + '%"></i></span>' : "") + "</button>";
 }
 const renvoi = p => p[3] ? (d => d ? ouvreur(CODE ? ["", d[1], d[2], p[2]] : ["", d[1] + "#page=" + p[2]], "Voir page " + p[2], "t") : "")(lecons.get(p[1])?.docs?.[0]) : '<button type="button" class="t" data-va="#/l/' + p[1] + "?t=" + p[2] + '" aria-label="Voir le passage à ' + heure(p[2]) + '">Voir à ' + heure(p[2]) + "</button>";
 const seulDoc = l => !l.v && !l.cas && l.docs?.length === 1 && (!l.docs[0][0] || l.docs[0][0] === l.t);
@@ -228,25 +261,26 @@ const titreDe = (l, html) => l.v ? '<button type="button" class="titre" data-va=
 const docs = l => l.docs?.length && !seulDoc(l) ? '<div class="docs">' + l.docs.map(d => ouvreur(d, esc(d[0]))).join("") + "</div>" : "";
 function ligne(l, dedans) {
   const e = etat[l.id] || {}, d = seulDoc(l) ? l.docs[0] : [];
-  return '<li id="' + l.id + '">' + (dedans && !l.c.brut ? '<span class="num">' + (l.num || "") + "</span>" : "") + "<div>" + (dedans ? "" : '<small class="gris">' + esc(l.c.nom) + "</small><br>") + titreDe(l, esc(l.t)) + (l.r ? "<p>" + esc(l.r) + "</p>" : "") + docs(l) + (dedans ? cas(l) : "") + '</div><div class="cote">' + (l.d ? "<span>" + heure(l.d) + "</span>" : d[2] ? '<span class="gris">' + (d[3] ? "page " + d[3] : esc(WEB ? d[2].split(",")[0] : d[2])) + "</span>" : l.v && l.c.brut ? '<span class="gris">Vidéo</span>' : "") + (e.revoir ? '<span class="p revoir">À revoir</span>' : "") + (e.vu ? '<span class="p fait">Vue</span>' : e.t ? '<span class="gris">arrêtée à ' + heure(e.t) + "</span>" : "") + "</div></li>";
+  return '<li id="' + l.id + '"' + (l.v ? ' data-l="' + l.id + '"' : "") + ">" + (dedans && !l.c.brut ? '<span class="num' + (e.vu ? ' ok">✓' : '">' + (l.num || "")) + "</span>" : "") + "<div>" + (dedans ? "" : '<small class="gris">' + esc(l.c.nom) + "</small><br>") + titreDe(l, esc(l.t)) + (l.r ? "<p>" + esc(l.r) + "</p>" : "") + docs(l) + (dedans ? cas(l) : "") + '</div><div class="cote">' + (l.d ? '<span class="lit">' + heure(l.d) + "</span>" : d[2] ? '<span class="gris">' + (d[3] ? "page " + d[3] : esc(WEB ? d[2].split(",")[0] : d[2])) + "</span>" : l.v && l.c.brut ? '<span class="lit gris">Vidéo</span>' : "") + (e.revoir ? '<span class="p revoir">À revoir</span>' : "") + (e.vu ? '<span class="p fait">Vue</span>' : e.t ? '<span class="gris">arrêtée à ' + heure(e.t) + "</span>" : "") + "</div>" + avance(l) + "</li>";
 }
 const casT = x => '<div class="cas-t">' + x.map(y => "<p" + (/\?$/.test(y) ? ' class="qu"' : "") + ">" + esc(y) + "</p>").join("") + "</div>";
 const cas = l => l.cas ? '<details class="cas"><summary>Lire le cas clinique</summary><div>' + l.cas.map(c => (c[0] ? "<h3>" + esc(c[0]) + "</h3>" : "") + casT(c[1]) + (c[2].length ? "<details><summary>Voir la correction</summary>" + casT(c[2]) + "</details>" : "")).join("") + "</div></details>" : "";
 const rubriques = ls => ls.reduce((r, l) => { const s = l.s || ""; if (r.at(-1)?.[0] !== s) r.push([s, []]); r.at(-1)[1].push(l); return r; }, []);
 const choix = (c, k) => { let r = "", partie; c.modules.forEach((x, i) => { if (x.partie !== partie) { r += (partie ? "</optgroup>" : "") + (x.partie ? '<optgroup label="' + esc(x.partie) + '">' : ""); partie = x.partie; } r += '<option value="' + i + '"' + (i === k ? " selected" : "") + ">" + esc(x.nom) + "</option>"; }); return r + (partie ? "</optgroup>" : ""); };
 const surSite = s => { const l = (typeof s === "string" ? [["", s]] : s || []).filter(x => /^https:\/\//.test(x[1])), a = (x, t) => '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + "</a>"; return !l.length ? "" : '<p class="site">' + (l.length === 1 ? a(l[0], "Voir sur le site") : "Voir sur le site\u00a0: " + l.map(x => a(x, x[0])).join(", ")) + "</p>"; };
+const voisins = (a, b, ta, tb) => { const v = (x, t, k) => x ? '<button type="button" class="b voisin ' + k + '" data-va="' + x[1] + '"><small>' + t + "</small>" + esc(x[0]) + "</button>" : ""; return a || b ? '<div class="suite">' + v(a, ta, "av") + v(b, tb, "ap") + "</div>" : ""; };
 function formation(id, k, ici) {
   const c = cours.get(id); if (!c) return accueil();
   onglet(c.perso);
   document.title = c.nom;
   const n = videosDe(c), vus = vusDe(c);
-  const tete = '<button type="button" class="b nu" data-va="#/">Toutes les formations</button><div class="tete"><h1>' + esc(c.nom) + '</h1><p class="gris">' + esc(c.sous) + (c.compte ? (c.sous ? " · " : "") + esc(c.compte) + (vus ? " · " + nb(vus, "vue", "vues") : "") : n ? " · " + nb(n, "vidéo", "vidéos") + (c.duree ? ", " + duree(c.duree) : "") + (vus ? " · " + nb(vus, "vue", "vues") : "") : "") + "</p>" + (c.brut && c.id !== "etudes" && !c.perso ? '<p class="gris">Titres d’origine pour l’instant\u00a0: les titres propres et les résumés viendront plus tard.</p>' : "") + "</div>";
+  const tete = '<button type="button" class="b nu retour" data-va="#/">Toutes les formations</button><div class="tete"><h1>' + esc(c.nom) + '</h1><p class="gris">' + esc(c.sous) + (c.compte ? (c.sous ? " · " : "") + esc(c.compte) + (vus ? " · " + nb(vus, "vue", "vues") : "") : n ? " · " + nb(n, "vidéo", "vidéos") + (c.duree ? ", " + duree(c.duree) : "") + (vus ? " · " + nb(vus, "vue", "vues") : "") : "") + "</p>" + (c.brut && c.id !== "etudes" && !c.perso ? '<p class="gris">Titres d’origine pour l’instant\u00a0: les titres propres et les résumés viendront plus tard.</p>' : "") + "</div>";
   if (!c.modules?.length) { m.innerHTML = tete + '<p class="vide">Aucun fichier dans cette formation.</p>'; return; }
   k = Math.min(Math.max(0, k ?? c.depart ?? 0), c.modules.length - 1); const mo = c.modules[k];
   const seul = c.modules.length === 1;
   m.innerHTML = tete + '<div class="deux' + (seul ? " seul" : "") + '"><nav id="plan" aria-label="Modules"' + (c.modules.length > 9 ? ' class="long"' : "") + (seul ? " hidden" : "") + ">" + c.modules.map((x, i) => { const v = x.lecons.filter(l => l.v), f = v.filter(l => etat[l.id]?.vu).length; return (x.partie && x.partie !== c.modules[i - 1]?.partie ? "<h3>" + esc(x.partie) + "</h3>" : "") + '<button type="button" data-va="#/f/' + id + "/" + i + '"' + (i === k ? ' aria-current="true"' : "") + ">" + esc(x.nom) + "<small>" + (x.compte ? esc(x.compte) : v.length ? nb(v.length, "vidéo", "vidéos") : "Documents") + (v.length && v.every(l => l.d) ? " · " + duree(v.reduce((s, l) => s + l.d, 0)) : "") + (f ? " · " + nb(f, "vue", "vues") : "") + "</small></button>"; }).join("") + "</nav>" + (seul ? "" : '<select id="choix" aria-label="Choisir un module">' + choix(c, k) + "</select>") + '<div class="module">' + (seul ? "" : "<h2>" + esc(mo.nom) + "</h2>") + surSite(mo.site || c.site)
-    + (mo.points ? '<div class="points"><h3>À retenir</h3><ol>' + mo.points.map(p => "<li>" + esc(p[0]) + " " + renvoi(p) + "</li>").join("") + '</ol><p class="gris">Résumé de ce qu’enseigne la formation. Pas vérifié dans PubMed.</p>' + docs(mo) + "</div>" : docs(mo))
-    + rubriques(mo.lecons).map(([s, ls]) => (s ? '<h3 class="sec">' + esc(s) + "</h3>" : "") + '<ul class="lecons' + (c.brut ? " sansnum" : "") + '">' + ls.map(l => ligne(l, true)).join("") + "</ul>").join("") + "</div></div>";
+    + (mo.points ? '<div class="points' + (mo.points.length > 4 ? " plie" : "") + '"><h3>À retenir</h3><ol>' + mo.points.map(p => "<li>" + esc(p[0]) + " " + renvoi(p) + "</li>").join("") + "</ol>" + (mo.points.length > 4 ? '<button type="button" class="b plus" data-deplie>Voir les ' + mo.points.length + " points</button>" : "") + '<p class="gris">Résumé de ce qu’enseigne la formation. Pas vérifié dans PubMed.</p>' + docs(mo) + "</div>" : docs(mo))
+    + rubriques(mo.lecons).map(([s, ls]) => (s ? '<h3 class="sec">' + esc(s) + "</h3>" : "") + '<ul class="lecons' + (c.brut ? " sansnum" : "") + '">' + ls.map(l => ligne(l, true)).join("") + "</ul>").join("") + voisins(c.modules[k - 1] && [c.modules[k - 1].nom, "#/f/" + id + "/" + (k - 1)], c.modules[k + 1] && [c.modules[k + 1].nom, "#/f/" + id + "/" + (k + 1)], "Module précédent", "Module suivant") + "</div></div>";
   if ($("choix")) $("choix").onchange = e => { location.hash = "#/f/" + id + "/" + e.target.value; };
   const plan = $("plan"), la = plan.querySelector("[aria-current]"); plan.scrollTop = la.offsetTop - plan.clientHeight / 3;
   const li = ici && $(ici); if (li) { const d = li.querySelector("details"); if (d) d.open = true; return () => li.scrollIntoView(); }
@@ -259,19 +293,22 @@ function lecteur(id, t0, mots = []) {
   onglet(l.c.perso);
   document.title = l.t; ici = l;
   const vs = l.c.l.filter(x => x.v), k = vs.indexOf(l), av = vs[k - 1], ap = vs[k + 1], e = etat[id] || {};
-  m.innerHTML = '<button type="button" class="b nu" data-va="#/f/' + l.c.id + "/" + l.mi + '">' + esc(l.c.nom) + " · " + esc(l.c.modules[l.mi].nom) + '</button><div class="lecteur' + (l.p.length ? "" : " seul") + '"><div><div id="ecran"><video controls playsinline preload="' + (WEB ? "none" : "metadata") + '"></video></div><h1>' + esc(l.t) + "</h1>" + (l.r ? '<p class="gris" style="margin:0">' + esc(l.r) + "</p>" : "") + (WEB && l.o ? '<p class="gris" style="margin:6px 0 0">Vidéo de ' + poids(l.o) + (l.o > 50 ? "\u00a0: de préférence en Wi-Fi" : "") + "</p>" : "")
-    + '<div class="outils"><button type="button" class="b" id="vu" aria-pressed="' + !!e.vu + '">Vue</button><button type="button" class="b" id="revoir" aria-pressed="' + !!e.revoir + '">À revoir</button><button type="button" class="b" id="vit"></button></div>' + docs(l) + cas(l)
-    + '<div class="suite">' + (av ? '<button type="button" class="b" data-va="#/l/' + av.id + '">Précédente</button>' : "<span></span>") + (ap ? '<button type="button" class="b" data-va="#/l/' + ap.id + '">Suivante</button>' : "") + "</div></div>"
+  m.innerHTML = '<button type="button" class="b nu retour" data-va="#/f/' + l.c.id + "/" + l.mi + '">' + esc(l.c.nom) + " · " + esc(l.c.modules[l.mi].nom) + '</button><div class="lecteur' + (l.p.length ? "" : " seul") + '"><div><div id="ecran"><video controls playsinline preload="' + (WEB ? "none" : "metadata") + '"></video></div><div id="gestes"><button type="button" class="b" data-pas="-10" aria-label="Reculer de 10 secondes">− 10 s</button><button type="button" class="b" data-pas="10" aria-label="Avancer de 10 secondes">+ 10 s</button><button type="button" class="b" id="vit"></button><button type="button" class="b" id="plein">Plein écran</button></div><h1>' + esc(l.t) + "</h1>" + (l.r ? '<p class="gris" style="margin:0">' + esc(l.r) + "</p>" : "") + (WEB && l.o ? '<p class="gris" style="margin:6px 0 0">Vidéo de ' + poids(l.o) + (l.o > 50 ? "\u00a0: de préférence en Wi-Fi" : "") + "</p>" : "")
+    + '<div class="outils"><button type="button" class="b coche" id="vu" aria-pressed="' + !!e.vu + '">Vue</button><button type="button" class="b coche" id="revoir" aria-pressed="' + !!e.revoir + '">À revoir</button></div>' + docs(l) + cas(l)
+    + voisins(av && [av.t, "#/l/" + av.id], ap && [ap.t, "#/l/" + ap.id], "Vidéo précédente", "Vidéo suivante") + "</div>"
     + '<aside id="texte"' + (l.p.length ? "" : " hidden") + ' aria-label="Texte de la vidéo"><header><input id="cherche" type="search" placeholder="Chercher dans cette vidéo" aria-label="Chercher dans le texte de cette vidéo" autocomplete="off"><button type="button" class="b" id="suivre" aria-pressed="true">Suivre</button></header><div id="phrases" tabindex="-1">' + l.p.map((p, i) => '<button type="button" data-i="' + i + '"><time>' + heure(p[0]) + "</time><span>" + esc(p[1]) + "</span></button>").join("") + "</div><footer>Texte écrit automatiquement par le Mac : quelques mots peuvent être faux.</footer></aside></div>";
   const v = m.querySelector("video"), ph = $("phrases"), bs = [...ph.querySelectorAll("button")]; let cur = -1, suit = true;
   const VIT = [1, 1.25, 1.5, 1.75, 2]; let vit = lit("formations:vitesse", 1);
-  const montre = () => { v.playbackRate = vit; $("vit").textContent = "Vitesse × " + String(vit).replace(".", ","); }; montre();
+  const montre = () => { v.playbackRate = vit; const x = "× " + String(vit).replace(".", ","); $("vit").innerHTML = '<span>Vitesse </span>' + x; $("vit").setAttribute("aria-label", "Vitesse de lecture " + x); }; montre();
   $("vit").onclick = () => { vit = VIT[(VIT.indexOf(vit) + 1) % VIT.length]; garde("formations:vitesse", vit); montre(); };
   const place = (i, force) => { if (i === cur && !force) return; bs[cur]?.removeAttribute("aria-current"); cur = i; const b = bs[i]; if (!b) return; b.setAttribute("aria-current", "true"); if (suit) ph.scrollTop = b.offsetTop - ph.clientHeight / 3; };
   const cherchePlace = t => { let i = -1; for (let n = 0; n < l.p.length && l.p[n][0] <= t + .3; n++) i = n; return i; };
   const depart = t0 ?? (e.vu ? 0 : e.t || 0);
   const saute = t => { if (v.readyState) v.currentTime = t; else v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, {once: true}); place(cherchePlace(t), true); };
   if (depart) saute(depart);
+  for (const b of m.querySelectorAll("[data-pas]")) b.onclick = () => saute(Math.max(0, Math.min((v.duration || 1e9) - 1, (v.readyState ? v.currentTime : depart) + +b.dataset.pas)));
+  const plein = () => { try { const f = v.requestFullscreen || v.webkitEnterFullscreen; f.call(v)?.catch?.(() => {}); } catch {} };
+  $("plein").onclick = () => { if (v.readyState) return plein(); v.addEventListener("loadedmetadata", plein, {once: true}); v.src ? v.play().catch(() => {}) : v.autoplay = true; };
   let sauve = 0;
   v.ontimeupdate = () => { place(cherchePlace(v.currentTime)); if (!v.paused && Math.abs(v.currentTime - sauve) > 4) { sauve = v.currentTime; note(id, {t: Math.floor(sauve)}); } };
   v.onended = () => { note(id, {vu: true, t: 0}); $("vu").setAttribute("aria-pressed", "true"); };
@@ -328,12 +365,17 @@ async function ouvreDoc(b) {
 
 const deQui = () => cours.get("etudes") ? " " + esc(cours.get("etudes").nom) : "";
 const passages = (l, pas, mots, q) => { if (!pas.length) return ""; const suite = n => nb(n, "autre passage", "autres passages"), va = p => "#/l/" + l.id + "?t=" + p[0] + "&q=" + encodeURIComponent(q), doc = l.docs?.[0];
-  return "<ul>" + pas.slice(0, 4).map(p => "<li>" + (l.v ? '<button type="button" data-va="' + va(p) + '"><b>' + heure(p[0]) + "</b><span>" + surligne(p[1], mots) + "</span></button>" : ouvreur([doc[0], doc[1], doc[2], p[0]], "<b>" + (p[0] ? "p. " + p[0] : "Texte") + "</b><span>" + surligne(p[1], mots) + "</span>", "passage")) + "</li>").join("") + "</ul>"
+  return "<ul>" + pas.slice(0, 4).map(p => "<li>" + (l.v ? '<button type="button" data-va="' + va(p) + '"><b>' + heure(p[0]) + "</b><span>" + surligne(extrait(p[1], mots), mots) + "</span></button>" : ouvreur([doc[0], doc[1], doc[2], p[0]], "<b>" + (p[0] ? "p. " + p[0] : "Texte") + "</b><span>" + surligne(extrait(p[1], mots), mots) + "</span>", "passage")) + "</li>").join("") + "</ul>"
     + (pas.length > 4 ? l.v ? '<button type="button" class="b nu" data-va="' + va(pas[4]) + '">' + suite(pas.length - 4) + " dans cette vidéo</button>" : '<p class="gris">' + suite(pas.length - 4) + " dans ce document" + (pas[0][0] ? ", pages " : "") + [...new Set(pas.slice(4).map(p => p[0]).filter(Boolean))].slice(0, 12).join(", ") + (new Set(pas.slice(4).map(p => p[0])).size > 12 ? "…" : "") + "</p>" : ""); };
+const extrait = (s, mots) => { const large = innerWidth > 600 ? 190 : 120; if (s.length < large + 10) return s; const {t, pos} = plat(s); let i = s.length; for (const k of mots) for (const f of formes(k)) { const x = ou(t, f); if (x >= 0) i = Math.min(i, pos[x]); } if (i === s.length) i = 0; let a = Math.max(0, i - large / 3), b = Math.min(s.length, Math.round(a + large)); if (a) a = s.indexOf(" ", a) + 1; if (b < s.length) b = Math.max(s.lastIndexOf(" ", b), a + 60); return (a ? "… " : "") + s.slice(a, b) + (b < s.length ? " …" : ""); };
 const casVa = l => "#/f/" + l.c.id + "/" + l.mi + "?ici=" + l.id;
+const RECENTES = "formations:recherches";
+const retiens = q => { q = q.trim(); if (q.length > 1) garde(RECENTES, [q, ...lit(RECENTES, []).filter(x => uni(x) !== uni(q))].slice(0, 8)); };
+let dans = "";
 function resultats(q, nl = 40, ne = 12) {
-  const mots = motsDe(q); document.title = "Chercher : " + q;
-  const r = [];
+  const mots = motsDe(q); document.title = q.trim() ? "Chercher : " + q : "Chercher";
+  if (!mots.length) { const l = lit(RECENTES, []); m.innerHTML = l.length ? '<h2 style="font-size:20px;margin-bottom:12px">Recherches récentes</h2><div class="puces" style="flex-wrap:wrap">' + l.map(x => '<button type="button" data-q="' + esc(x) + '">' + esc(x) + "</button>").join("") + '</div><button type="button" class="b nu" data-oublie>Effacer la liste</button>' : '<p class="vide">Tape un mot, par exemple genou.</p>'; return; }
+  let r = [];
   if (mots.length) for (const l of lecons.values()) {
     if (!ici_(l.c) || l.c.id === "etudes") continue;
     const dansTitre = a_(l.titre_, mots), ps = l.p, pas = [];
@@ -342,28 +384,47 @@ function resultats(q, nl = 40, ne = 12) {
     if (dansTitre || pas.length || ds.length) r.push({l, pas, ds, n: (dansTitre ? 100 : 0) + (l.v ? pas.length : Math.min(pas.length, 4)) + ds.length});
   }
   r.sort((a, b) => b.n - a.n);
-  const et = perso || !mots.length ? [] : etudes.filter(e => a_(e.k, mots)), ailleurs = !r.length && !et.length && mots.length && [...lecons.values()].some(l => !ici_(l.c) && a_(l.titre_, mots)), total = r.reduce((s, x) => s + x.pas.length, 0);
-  m.innerHTML = !mots.length ? '<p class="vide">Tape un mot, par exemple genou.</p>' : (r.length || et.length ? '<p id="combien" class="gris" aria-live="polite">' + [r.length ? nb(r.length, "leçon", "leçons") + (total ? ", " + nb(total, "passage", "passages") : "") : "", et.length ? nb(et.length, "étude", "études") + deQui() : ""].filter(Boolean).join(" · ") + "</p>" : '<p class="vide">Rien trouvé pour « ' + esc(q) + " »" + (ailleurs ? " ici. Regarde dans l’onglet " + (perso ? "Pro" : "Perso") + "." : ". Essaie un mot plus court.") + "</p>")
-    + r.slice(0, nl).map(({l, pas, ds}) => '<div class="res"><small>' + esc(l.c.nom) + " · " + esc(l.c.modules[l.mi].nom) + "</small>" + (!l.v && l.cas ? '<button type="button" class="titre" data-va="' + casVa(l) + '">' + surligne(l.t, mots) + "</button>" : titreDe(l, surligne(l.t, mots)) + (l.v ? "" : docs(l))) + passages(l, pas, mots, q) + (ds.length ? '<ul><li><button type="button" data-va="' + casVa(l) + '"><b>Cas</b><span>' + ds.map(x => surligne(x, mots)).join(" · ") + "</span></button></li></ul>" : "") + "</div>").join("") + (r.length > nl ? '<button type="button" class="b" data-plus="l">Afficher la suite</button>' : "")
+  const par = new Map(); for (const x of r) par.set(x.l.c, (par.get(x.l.c) || 0) + 1);
+  if (dans && ![...par.keys()].some(c => c.id === dans)) dans = "";
+  const filtres = par.size > 1 ? '<div class="puces" role="group" aria-label="Limiter à une formation"><button type="button" data-dans="" aria-pressed="' + !dans + '">Tout <small>' + r.length + "</small></button>" + [...par].sort((a, b) => b[1] - a[1]).map(([c, n]) => '<button type="button" data-dans="' + c.id + '" aria-pressed="' + (dans === c.id) + '">' + esc(c.nom) + " <small>" + n + "</small></button>").join("") + "</div>" : "";
+  if (dans) r = r.filter(x => x.l.c.id === dans);
+  const et = perso || dans ? [] : etudes.filter(e => a_(e.k, mots)), ailleurs = !r.length && !et.length && mots.length && [...lecons.values()].some(l => !ici_(l.c) && a_(l.titre_, mots)), total = r.reduce((s, x) => s + x.pas.length, 0);
+  m.innerHTML = (r.length || et.length ? '<p id="combien" class="gris" aria-live="polite">' + [r.length ? nb(r.length, "leçon", "leçons") + (total ? ", " + nb(total, "passage", "passages") : "") : "", et.length ? nb(et.length, "étude", "études") + deQui() : ""].filter(Boolean).join(" · ") + "</p>" : '<p class="vide">Rien trouvé pour « ' + esc(q) + " »" + (ailleurs ? " ici. Regarde dans l’onglet " + (perso ? "Pro" : "Perso") + "." : ". Essaie un mot plus court.") + "</p>") + filtres
+    + r.slice(0, nl).map(({l, pas, ds}) => '<div class="res"><small>' + esc(l.c.nom) + " · " + esc(l.c.modules[l.mi].nom) + "</small>" + (!l.v && l.cas ? '<button type="button" class="titre" data-va="' + casVa(l) + '">' + surligne(l.t, mots) + "</button>" : titreDe(l, surligne(l.t, mots)) + (l.v ? "" : docs(l))) + passages(l, pas, mots, q) + (ds.length ? '<ul><li><button type="button" data-va="' + casVa(l) + '"><b>Cas</b><span>' + ds.map(x => surligne(extrait(x, mots), mots)).join(" · ") + "</span></button></li></ul>" : "") + "</div>").join("") + (r.length > nl ? '<button type="button" class="b" data-plus="l">Afficher la suite</button>' : "")
     + (et.length ? '<h2 style="font-size:20px;margin:28px 0 12px">Études' + deQui() + '</h2><ul class="lecons sansnum">' + et.slice(0, ne).map(e => "<li><div>" + (e.doc ? ouvreur(e.doc, surligne(e.t, mots), "titre") : '<span class="titre" style="cursor:auto">' + surligne(e.t, mots) + "</span>") + "<p>" + esc(e.m) + "</p></div></li>").join("") + "</ul>" + (et.length > ne ? '<p><button type="button" class="b" data-plus="e">Afficher la suite</button></p>' : "") : "");
   m.querySelectorAll("[data-plus]").forEach(b => { b.onclick = () => { const y = scrollY; b.dataset.plus === "l" ? resultats(q, nl + 60, ne) : resultats(q, nl, ne + 60); scrollTo(0, y); }; });
 }
 
+const couche = matchMedia("(max-height:500px) and (orientation:landscape)"), cadre = () => { if (couche.matches && WEB) $("ecran")?.scrollIntoView(); };
+couche.addEventListener("change", () => setTimeout(cadre, 250));
 function route() {
   const v = m.querySelector("video"); if (v) { v.pause(); if (CODE) { v.onerror = null; v.removeAttribute("src"); v.load(); } } ici = null;
   const [chemin, reste] = (location.hash.slice(1) || "/").split("?"), x = chemin.split("/"), p = new URLSearchParams(reste);
+  const actif = (b, oui) => oui ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+  for (const b of $("bas").children) actif(b, b.dataset.bas === (x[1] === "q" || x[1] === "s" ? x[1] : "/")); actif($("va-suivi"), x[1] === "s");
   if (x[1] === "q") { $("q").value = p.get("q") || ""; resultats($("q").value); return; }
   $("q").value = "";
-  let apres;
-  if (x[1] === "f") apres = formation(x[2], x[3] === undefined ? undefined : +x[3], p.get("ici")); else if (x[1] === "l") lecteur(x[2], p.has("t") ? +p.get("t") : undefined, motsDe(p.get("q") || "")); else accueil();
-  scrollTo(0, 0); if (typeof apres === "function") apres();
+  dans = ""; let apres;
+  if (x[1] === "f") apres = formation(x[2], x[3] === undefined ? undefined : +x[3], p.get("ici")); else if (x[1] === "l") lecteur(x[2], p.has("t") ? +p.get("t") : undefined, motsDe(p.get("q") || "")); else if (x[1] === "s") suivi(); else accueil();
+  scrollTo(0, 0); if (typeof apres === "function") apres(); cadre();
 }
 addEventListener("hashchange", route);
-document.addEventListener("click", e => { const b = e.target.closest("[data-va]"); if (b) { location.hash = b.dataset.va; return; } const d = e.target.closest("[data-doc]"); if (d) ouvreDoc(d); });
-$("onglets").onclick = e => { const b = e.target.closest("button"); if (!b) return; onglet(b.dataset.p === "1"); garde("formations:onglet", +perso); if (location.hash.startsWith("#/q")) resultats($("q").value); else if (/^#?\/?$/.test(location.hash)) accueil(); else location.hash = "#/"; };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-va],[data-doc],[data-saut],[data-q],[data-dans],[data-oublie],[data-deplie],[data-bas],a,summary,.cas"), d = b?.dataset;
+  if (!b) { const l = e.target.closest("li[data-l]"); if (l && !String(getSelection())) location.hash = "#/l/" + l.dataset.l; return; }
+  if (b.closest(".res") && $("q").value) retiens($("q").value);
+  if (d.va) location.hash = d.va; else if (d.doc) ouvreDoc(b);
+  else if (d.saut) $(d.saut).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  else if (d.q) location.hash = "#/q?q=" + encodeURIComponent(d.q);
+  else if (d.dans != null) { dans = d.dans; const g = b.parentNode.scrollLeft; resultats($("q").value); const n = m.querySelector(".puces"); if (n) n.scrollLeft = g; }
+  else if (d.oublie != null) { garde(RECENTES, []); resultats(""); }
+  else if (d.deplie != null) { b.closest(".plie").classList.remove("plie"); b.remove(); }
+  else if (d.bas) { const h = d.bas === "/" ? "#/" : "#/" + d.bas; if (location.hash === h || (d.bas === "/" && !location.hash)) scrollTo(0, 0); else location.hash = h; if (d.bas === "q") { scrollTo(0, 0); $("q").focus(); } }
+});
+$("onglets").onclick = e => { const b = e.target.closest("button"); if (!b) return; onglet(b.dataset.p === "1"); garde("formations:onglet", +perso); if (location.hash.startsWith("#/q")) resultats($("q").value); else if (location.hash === "#/s") suivi(); else if (/^#?\/?$/.test(location.hash)) accueil(); else location.hash = "#/"; };
 $("marque").onclick = () => { location.hash = "#/"; };
-$("q").oninput = () => { const q = $("q").value, h = q.trim() ? "#/q?q=" + encodeURIComponent(q) : "#/"; if (location.hash.startsWith("#/q")) history.replaceState(null, "", h); else history.pushState(null, "", h); if (q.trim()) { m.querySelector("video")?.pause(); resultats(q); } else accueil(); };
-$("q").addEventListener("keydown", e => { if (e.key === "Enter") $("q").blur(); });
+$("q").oninput = () => { const q = $("q").value, h = q.trim() ? "#/q?q=" + encodeURIComponent(q) : "#/"; if (location.hash.startsWith("#/q")) history.replaceState(null, "", h); else history.pushState(null, "", h); if (q.trim()) { m.querySelector("video")?.pause(); resultats(q); } else if (getComputedStyle($("bas")).display !== "none") { history.replaceState(null, "", "#/q"); route(); } else { dans = ""; accueil(); } };
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") { retiens($("q").value); $("q").blur(); } });
 document.addEventListener("keydown", e => {
   const saisie = /INPUT|TEXTAREA/.test(document.activeElement.tagName), v = m.querySelector("video");
   if (e.key === "/" && !saisie) { e.preventDefault(); $("q").focus(); return; }
@@ -442,6 +503,7 @@ const armoire = (mode, f) => new Promise((ok, non) => { const o = indexedDB.open
 const pose = (k, v) => armoire("readwrite", d => d.put(v, k)).catch(() => {}), prend = k => armoire("readonly", d => d.get(k)).catch(() => null);
 const GESTES = {
   maj: async b => { b.disabled = true; echec = false; if (!D.fait) accueil(); await aJour(); b.disabled = false; if (D.fait && $("avis").hidden) b.textContent = "À jour"; },
+  theme: b => { $("theme").click(); b.textContent = "Affichage : " + THEMES[th].toLowerCase(); },
   lien: () => bienvenue(""),
   pose: () => { garde("formations:pose", 1); history.replaceState(null, "", "#/"); accueil(); },
   retire: async () => { if (!confirm("Retirer tes formations de cet appareil ? Tes marques « Vue » et « À revoir » seront effacées ici. Si tu as posé une icône, supprime-la aussi : elle garde le lien. Rien ne change dans pCloud.")) return; try { for (const k of Object.keys(localStorage)) if (k.startsWith("formations:")) localStorage.removeItem(k); } catch {} await armoire("readwrite", d => d.clear()).catch(() => {}); location.replace(location.pathname); },
